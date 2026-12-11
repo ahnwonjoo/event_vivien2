@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <title></title>
+        <meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"/>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reset-css@5.0.1/reset.css">
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.4/jquery.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+<style>
+	div.container{
+		width: 800px;
+		padding: 0;
+		margin: auto;
+		position: relative;
+	}
+	div.container img{height: 100%; display: block;}
+
+	div.partition{
+		display: flex;
+	}
+
+	div.tabMenu {
+    	display:block;
+        height:125px;
+    }
+	div.tabMenu .inner {
+		display: flex;
+	}
+	div.tabMenu .tabButton{
+		display: inline-block;
+		width: 25%;
+		background-color: #000;
+		border: none;
+		color: #c6c6c6;
+		text-align: center;
+		text-decoration: none;
+		font-size: 36px;
+		padding: 40px 0;
+		letter-spacing: -2px;
+        font-weight:500;
+        position:relative;
+	}
+	div.tabMenu .inner .tabButton.active{ 
+        background:#FF3DA8;
+        color:#fff;
+    }
+	div.tabMenu .inner .tabButton:before {
+    	content:'';
+        width:2px;
+        height:90px;
+        position:absolute;
+        top:17px;
+        left:-2px;
+        background:#6c6c6c;
+        display:block;
+        z-index:1;
+    }
+    div.tabMenu .inner .tabButton:first-child:before{
+        display:none;
+    }
+	div.tabMenu .inner .tabButton.active:before {
+    	display:none;
+    }
+	div.tabMenu .inner .tabButton.active + .tabButton:before {
+        display:none;
+    }
+
+	div.tabMenu.fixed .inner { position:fixed; top:131px; left:0; width:100%; z-index:10; }
+    body.scroll_down div.tabMenu.fixed .inner { top:40px; }
+    
+	@media screen and (min-width: 600px) {
+		div.container {width: 800px; margin: 0 auto;}
+		.unterFloating {display: none;}
+	}
+
+	@media screen and (max-width: 600px) {
+		div.container, div.container img {width: 100%;}
+
+        div.tabMenu {
+            height:50px;
+        }
+		div.tabMenu .tabButton{
+			font-size: 5vw;
+			padding:0;
+            line-height:50px;
+		}
+        div.tabMenu .inner .tabButton:before {
+            height:50%;
+            top:25%;
+            width:1px;
+            left:-1px;
+        }
+	}
+
+	.img { display:block; line-height:0; }
+    
+	.event_timer_box { background:#FFEAF4; padding:0 5.5vw; }
+    .event_timer_box .timer_bar { width:100%; height:2px; background:#ffffff; position:relative; }
+    .event_timer_box .timer_bar span { position:absolute; left:0; top:0; height:100%; background:#FF4E9C; }
+    .event_timer_box .timer_txt { margin-top:7px; font-size:14px; line-height:1.6; font-weight:700; color:#FF4E9C; }
+	
+   .vivi_timer_box { position:relative; }
+    .vivi_timer_box .bg { line-height:0; }
+    .vivi_timer_box .timer { position:absolute; left:0; width:100%; bottom:5.5vw; text-align:center; }
+    .vivi_timer_box .timer span { display:inline-block; vertical-align:top; color:#ffffff; margin:0 1vw; letter-spacing:2px; font-size:4.3vw;
+	font-family: 'Noto Sans KR', sans-serif !important;	
+	}
+    .vivi_timer_box .timer span.ss { min-width:6vw;}
+    .vivi_timer_box .timer span.d:after { content:'일'; }
+    .vivi_timer_box .timer span.h:after { content:' :'; }
+    .vivi_timer_box .timer span.m:after { content:' :'; }
+    .vivi_timer_box .timer span.s:after { content:' :'; }
+    .vivi_timer_box p { display:none; padding:30px 0; width:100%; line-height:1; color:#ffffff; text-align:center; background:#999; font-size:15px; 
+		font-family: 'Noto Sans KR', sans-serif !important;
+	}
+	@import url('//fonts.googleapis.com/earlyaccess/notosanskr.css');
+    .vivi_timer_box.ended .bg,
+    .vivi_timer_box.ended .timer { display:none; }
+    .vivi_timer_box.ended p { display:block; }
+	
+    @media screen and (min-width: 800px) {
+    	.vivi_timer_box .timer { bottom:30px; }
+    	.vivi_timer_box .timer span { font-size:32px; margin:0 10px; }
+        .vivi_timer_box .timer span.ss { min-width:50px; }
+    }
+	
+	@media screen and (min-width: 600px) {
+	div.container {width: 800px; margin: 0 auto;}
+	.unterFloating {display: none;}
+	}
+
+	@media screen and (max-width: 600px) {
+	div.container, div.container img {width: 100%;}
+	}
+</style>
+		<div class="container">
+            <!--<div class="vivi_timer_box">
+				<div class="bg"><img src="https://vivien1.cafe24.com/skin-mobile10/_wp/img/vivi_timer_bg.jpg"/></div>
+				<div class="timer" id="vivi_timer" data-enddate="2025-07-26 09:59:59"></div>
+				<p>이벤트가 종료되었습니다.</p>
+			</div>-->
+            <video width="100%" playsinline autoplay loop muted style="display: block; margin-top: 0px;">
+				<source src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-head.mp4" type="video/mp4"></source>
+			</video>
+            <div class="img"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-2.jpg"></div>
+			<div class="img"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-3.jpg"></div>
+			<div class="img"><a href="#section1" target="_self"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-3-1.jpg"></a></div>
+			<div class="img"><a href="#section2" target="_self"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-3-2.jpg"></a></div>
+			<div class="img"><a href="#section3" target="_self"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-3-3.jpg"></a></div>
+			<div id="section1">
+				<div class="img"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-4-1.jpg"></div>
+					<a href="#" class="cpdBtn" target="_self">
+						<img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-4-2.jpg">
+					</a>
+				</div>
+			<div id="section2">
+				<div class="img"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-5.jpg"></div>
+				<div class="img"><a href="https://www.vivien-mall.com/product/list.html?cate_no=593" target="_self"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-5-1.jpg"></a></div>
+				<div class="img"><a href="https://www.vivien-mall.com/product/list.html?cate_no=423" target="_self"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-5-2.jpg"></a></div>
+				<div class="img"><a href="https://www.vivien-mall.com/product/list.html?cate_no=409" target="_self"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-5-3.jpg"></a></div>
+			</div>
+			<div id="section3">
+				<div class="img"><a href="https://www.vivien-mall.com/product/list.html?cate_no=744" target="_self"><img src="https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-6.jpg"></a></div>
+				</div>
+			<div class="guide img">
+			<img src='https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-plus.jpg' style="display: block; margin: 0px auto; text-align: center; cursor:pointer;"
+			name="close"
+			onClick="if(this.name == 'close'){ this.src='https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-minus.jpg';this.name='open' }
+			else{ this.src='https://raw.githubusercontent.com/ahnwonjoo/images/refs/heads/main/68th-plus.jpg';this.name='close'; }" /></div>
+			
+		</div>
+		<script>
+		 $(document).ready(function(){
+            var _second = 1000; 
+            var _minute = _second * 60; 
+            var _hour = _minute * 60; 
+            var _day = _hour * 24;
+
+            var temp_target = $("#vivi_timer");
+            if(temp_target.length>0 && temp_target.data('enddate')){
+                temp_target.append('<span class="d"></span><span class="h"></span><span class="m"></span><span class="s"></span><span class="ss"></span>');
+
+                var timer;			
+                var end_date = temp_target.data('endDate').replace(/(\s+)|:/g,'-').split('-');
+                var temp_date = new Date(end_date[0],(end_date[1]-1),end_date[2],end_date[3],end_date[4]);
+                function showRemaining() { 
+                    var now = new Date(); 
+                    var distDt = temp_date.getTime() - now.getTime(); 
+
+                    if (distDt < 0) { 
+                        clearInterval(timer);
+                        temp_target.parent().addClass('ended');
+                        temp_target.find('.d').html('00'); 
+                        temp_target.find('.h').html('00'); 
+                        temp_target.find('.m').html('00'); 
+                        temp_target.find('.s').html('00'); 
+                        return; 
+                    } 
+                    var days = Math.floor(distDt / _day); 
+                    var hours = Math.floor((distDt % _day) / _hour); 
+                    var minutes = Math.floor((distDt % _hour) / _minute); 
+                    var seconds = Math.floor((distDt % _minute) / _second);
+            		var microsec = Math.floor((distDt % _second) / 10);
+                    if (days<10) days = '0'+days;
+                    if (hours<10) hours = '0'+hours;
+                    if (minutes<10) minutes = '0'+minutes;
+                    if (seconds<10) seconds = '0'+seconds;
+                    //if (microsec<10) microsec = '00'+microsec; else if(microsec<100) microsec = '0'+microsec;
+                    if (microsec<10) microsec = '0'+microsec; 
+                    temp_target.find('.d').html(days); 
+                    temp_target.find('.h').html(hours); 
+                    temp_target.find('.m').html(minutes); 
+                    temp_target.find('.s').html(seconds);
+            		temp_target.find('.ss').html(microsec); 
+                }
+                timer = setInterval(showRemaining, 10);
+            }
+			
+		//부드럽게 섹션 이동
+    $('a[href^="#"]').click(function(e) {
+	var href = $(this).attr('href');
+	if (href.length > 1 && $(href).length > 0) {
+		e.preventDefault();
+		var pos = $(href).offset().top;
+		$("html, body").animate({ scrollTop: pos }, 600);
+	}
+});	
+        });
+
+		</script>
+</html>
+
+
+
